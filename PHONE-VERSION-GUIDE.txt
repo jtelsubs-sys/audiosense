@@ -6,6 +6,11 @@ describes the sound, warns about feedback, shows the analyzer, answers questions
 sessions on the phone. No PC, no account and no internet are needed after installing.
 Phones only allow the microphone on secure (https) pages, so it has to be put online once.
 
+IT IS ONLINE:  https://jtelsubs-sys.github.io/audiosense/
+  (repository: https://github.com/jtelsubs-sys/audiosense)  -> skip to part C to install it.
+  To publish a new version later, one command does the build and the upload:
+    powershell -ExecutionPolicy Bypass -File tools\publish-phone.ps1
+
 A. Build it (on the PC, every time you want to publish a new version)
 ---------------------------------------------------------------------
   Run:  powershell -ExecutionPolicy Bypass -File tools\make-phone.ps1
@@ -48,7 +53,8 @@ D. Using it
 
 E. Updating it later
 --------------------
-  Build again (step A) and upload the new files to the same repository (steps B3-B4).
+  Run  tools\publish-phone.ps1  (builds and uploads in one step), or build again (step A)
+  and upload the new files to the same repository by hand (steps B3-B4).
   The build gives each version its own number, so phones pick up the new version the next time
   they open it online.
 
