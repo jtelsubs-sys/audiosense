@@ -1,0 +1,61 @@
+AudioSense phone version: how to put it online (GitHub Pages, free) and install it
+================================================================================
+
+The phone version runs entirely on the phone: it listens with the phone's own microphone,
+describes the sound, warns about feedback, shows the analyzer, answers questions and saves
+sessions on the phone. No PC, no account and no internet are needed after installing.
+Phones only allow the microphone on secure (https) pages, so it has to be put online once.
+
+A. Build it (on the PC, every time you want to publish a new version)
+---------------------------------------------------------------------
+  Run:  powershell -ExecutionPolicy Bypass -File tools\make-phone.ps1
+  It creates the folder  dist\AudioSense-phone  (about 0.5 MB).
+
+B. Put it online (one time, about 10 minutes)
+---------------------------------------------
+1. Make a free GitHub account: https://github.com/signup  (or use the one you have)
+2. Make a new repository: https://github.com/new
+     - Repository name:  audiosense
+     - Public  (GitHub Pages is free only for public repositories; only the app's code is
+       uploaded - never your sessions, venues or recordings)
+     - Click "Create repository".
+3. On the new repository page click "uploading an existing file".
+4. Open  dist\AudioSense-phone  in File Explorer, select EVERYTHING inside it (Ctrl+A:
+   index.html, phone.js, sw.js, ... and the css, icons and js folders) and drag it into the
+   upload box. Wait until all files show, then click "Commit changes".
+5. In the repository go to  Settings -> Pages.
+     - Source: "Deploy from a branch"
+     - Branch: "main", folder "/ (root)" -> Save
+6. Wait 1-2 minutes and refresh that Pages screen. It shows your link:
+     https://YOUR-USERNAME.github.io/audiosense/
+
+C. Install it on a phone
+------------------------
+  Android (Chrome):  open the link -> menu (three dots) -> "Install app" / "Add to Home screen".
+  iPhone (Safari):   open the link -> Share button -> "Add to Home Screen".  (iOS 14.5 or newer)
+  Open it once while online; after that it opens and works without internet.
+  Tap "Start listening" and allow the microphone.
+
+D. Using it
+-----------
+  Listen:    feedback warning, sound description and recommendation, level, comments, indicators.
+  Analyzer:  live spectrum with feedback markers.
+  Ask:       the Engineering Assistant (offline, rule-based).
+  Sessions:  everything you listened to, with comments. Export / Import moves data between the
+             phone and the PC (PC: Settings -> Other devices -> Export / Import data).
+  Keep the screen on while listening - most phones stop the microphone when the screen locks
+  (AudioSense asks the phone to keep the screen awake while it listens).
+
+E. Updating it later
+--------------------
+  Build again (step A) and upload the new files to the same repository (steps B3-B4).
+  The build gives each version its own number, so phones pick up the new version the next time
+  they open it online.
+
+F. Compared with the PC version
+-------------------------------
+  Same analysis engine and feedback detector. Not on the phone: mixer monitoring, test signals
+  and measurements, SPL calibration, the Venue Planner and the file analyzer.
+  Phone microphones hear less deep bass than people do and some phones (especially iPhones)
+  still process the microphone sound, so descriptions are relative to that phone's microphone.
+  Levels are digital (dBFS), not calibrated room loudness.

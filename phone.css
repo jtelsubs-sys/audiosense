@@ -1,0 +1,31 @@
+/* AudioSense phone version — layout on top of the shared app.css tokens/components */
+body.phone { margin: 0; min-height: 100dvh; background: var(--bg); overflow: hidden; }
+.ph-top { position: fixed; top: 0; left: 0; right: 0; z-index: 5; display: flex; align-items: center; gap: 10px;
+  padding: calc(8px + env(safe-area-inset-top)) 12px 8px; background: var(--bg2); border-bottom: 1px solid var(--line); }
+.ph-top .brand { display: flex; align-items: center; gap: 8px; color: inherit; text-decoration: none; }
+.ph-top .brand svg { width: 38px; height: 26px; }
+.ph-top .wordmark { font-size: 17px; }
+.ph-top #listen-btn { margin-left: auto; padding: 9px 16px; font-size: 15px; }
+.ph-top #listen-btn.stop { background: var(--crit); border-color: var(--crit); color: #fff; }
+#main { position: fixed; top: calc(56px + env(safe-area-inset-top)); bottom: calc(60px + env(safe-area-inset-bottom)); left: 0; right: 0;
+  overflow-y: auto; padding: 12px 12px 24px; -webkit-overflow-scrolling: touch; }
+#main > * + * { margin-top: 12px; }
+#main .card { padding: 14px; }
+.ph-tabs { position: fixed; bottom: 0; left: 0; right: 0; z-index: 5; display: grid; grid-template-columns: repeat(5, 1fr);
+  padding-bottom: env(safe-area-inset-bottom); background: var(--bg2); border-top: 1px solid var(--line); }
+.ph-tabs a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 0 7px; font-size: 11px; color: var(--muted); text-decoration: none; }
+.ph-tabs a .ic { width: 22px; height: 22px; }
+.ph-tabs a.on { color: var(--accent); }
+.fb-big { font-size: 44px; font-weight: 700; line-height: 1.05; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.fb-rec { font-size: 16px; color: var(--ink2); margin: 6px 0 10px; }
+.pad { padding: 0 4px; }
+.phone .verdict .char { font-size: 22px; }
+.phone .indicators { grid-template-columns: 1fr 1fr; }
+.phone .chat { max-height: none; min-height: 40vh; padding: 4px; }
+.phone .chat-input { padding: 0; border: 0; }
+.phone .chat-input input, .phone label.field input, .phone select { font-size: 16px; } /* no zoom-on-focus on iOS */
+.phone .chips { padding: 0; }
+.phone .field { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; color: var(--muted); font-size: 13px; }
+.phone .seg button { padding: 8px 14px; font-size: 14px; }
+.phone .session .row { cursor: pointer; }
+.phone .feed { max-height: none; }

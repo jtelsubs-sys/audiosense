@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1520">
+<meta name="description" content="AudioSense — Hear Better. Sound Smarter. Phone version: listens with this phone's microphone, works offline.">
+<title>AudioSense</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<script src="./js/core/theme-boot.js"></script>
+<link rel="stylesheet" href="./css/app.css">
+<link rel="stylesheet" href="phone.css">
+</head>
+<body class="phone">
+<header class="ph-top">
+  <a class="brand" href="#listen" aria-label="AudioSense home"><span id="mark" style="display:flex"></span><b class="wordmark">Audio<em>Sense</em></b></a>
+  <span id="dot" class="dot"></span>
+  <button id="listen-btn" class="btn primary">Start listening</button>
+</header>
+<main id="main"></main>
+<nav id="tabs" class="ph-tabs"></nav>
+<script type="module" src="phone.js"></script>
+</body>
+</html>
