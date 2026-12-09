@@ -356,3 +356,53 @@ canvas.plot { width: 100%; display: block; border-radius: 10px; background: var(
 .live-handle:hover { color: var(--ink); border-color: var(--accent); }
 .live-handle:active { cursor: grabbing; }
 .brand a, a.brand { color: inherit; text-decoration: none; }
+
+/* Venue Planner — room shapes, stage plot, input list */
+.vp-tabs { align-self: flex-start; }
+.vp-tabs button { padding: 7px 14px; font-size: 13px; }
+.vp-stage { width: 100%; height: 440px; display: block; border-radius: 10px; background: var(--panel); touch-action: none; cursor: grab; }
+.vp-feat { list-style: none; padding: 0; margin: 6px 0; display: grid; gap: 4px; font-size: 13px; }
+.vp-feat li { padding: 6px 8px; border-radius: 7px; border: 1px solid var(--line); cursor: pointer; }
+.vp-feat li.on, .vp-feat li:hover { border-color: var(--accent); background: var(--accent-soft); }
+.vp-table { overflow-x: auto; }
+.vp-inputs td { padding: 3px 4px; }
+.vp-inputs input[type=text] { width: 100%; min-width: 90px; background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 4px 6px; color: inherit; font: inherit; }
+.vp-inputs input[type=text]:hover, .vp-inputs input[type=text]:focus { border-color: var(--line2); background: var(--panel2); outline: none; }
+label.check { display: flex; align-items: center; gap: 6px; font-size: 13px; margin: 6px 0; cursor: pointer; }
+
+/* phone: one column, a plan that fits the screen, bigger touch targets */
+.phone .vp-grid { display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
+.phone .vp-grid > *, .phone .vp-center > * { min-width: 0; }
+.vp-left select, .vp-left textarea, .vp-tools select { max-width: 100%; }
+.phone .vp-top { height: 62vh; }
+.phone .vp-tools .btn.sm, .phone .vp-tools select { min-height: 36px; }
+.phone .vp-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.phone .vp-fields input, .phone .vp-fields select { width: 100%; min-width: 0; box-sizing: border-box; }
+.phone .page-head h1 { font-size: 22px; }
+
+/* printed setup plan (Venue Planner → Print setup plan) */
+#print-root { display: none; }
+@media print {
+  @page { margin: 12mm; }
+  body.printing { background: #fff !important; color: #111 !important; height: auto !important; overflow: visible !important; }
+  body.printing > *:not(#print-root) { display: none !important; }
+  body.printing #print-root { display: block; }
+  .pp { font: 10pt/1.4 "Segoe UI", system-ui, sans-serif; color: #111; }
+  .pp header { border-bottom: 2px solid #111; padding-bottom: 6px; margin-bottom: 10px; }
+  .pp h1 { font-size: 17pt; margin: 0; }
+  .pp h2 { font-size: 12pt; margin: 14px 0 6px; break-after: avoid; }
+  .pp-sub { color: #555; font-size: 9pt; }
+  .pp-note { margin-top: 6px; font-size: 8.5pt; color: #444; border: 1px solid #bbb; padding: 4px 6px; }
+  .pp section { break-inside: auto; }
+  .pp-break { break-before: page; }
+  .pp-img { width: 100%; border: 1px solid #ccc; break-inside: avoid; }
+  .pp-side { max-height: 60mm; object-fit: contain; }
+  .pp table { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
+  .pp th, .pp td { border: 1px solid #bbb; padding: 3px 5px; text-align: left; vertical-align: top; }
+  .pp th { background: #eee; }
+  .pp tr { break-inside: avoid; }
+  .pp-kv { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 0; }
+  .pp-kv dt { color: #555; } .pp-kv dd { margin: 0; }
+  .pp-small { font-size: 8.5pt; color: #444; }
+  .pp ul { margin: 4px 0; padding-left: 18px; }
+}

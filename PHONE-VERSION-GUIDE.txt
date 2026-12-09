@@ -46,6 +46,7 @@ D. Using it
   Listen:    feedback warning, sound description and recommendation, level, comments, indicators.
   Analyzer:  live spectrum with feedback markers.
   Ask:       the Engineering Assistant (offline, rule-based).
+  Plan:      the Venue Planner - draw the room, place speakers, plan the stage, print the setup plan.
   Sessions:  everything you listened to, with comments. Export / Import moves data between the
              phone and the PC (PC: Settings -> Other devices -> Export / Import data).
   Keep the screen on while listening - most phones stop the microphone when the screen locks
@@ -60,8 +61,9 @@ E. Updating it later
 
 F. Compared with the PC version
 -------------------------------
-  Same analysis engine and feedback detector. Not on the phone: mixer monitoring, test signals
-  and measurements, SPL calibration, the Venue Planner and the file analyzer.
+  Same analysis engine and feedback detector, and the same Venue Planner (Plan tab: room shapes,
+  pillars, balconies, stage plot, input list, checklist, print). Not on the phone: mixer monitoring,
+  test signals and measurements, SPL calibration and the file analyzer.
   Phone microphones hear less deep bass than people do and some phones (especially iPhones)
   still process the microphone sound, so descriptions are relative to that phone's microphone.
   Levels are digital (dBFS), not calibrated room loudness.

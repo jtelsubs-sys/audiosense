@@ -10,9 +10,10 @@ import { hzExact } from './js/dsp/features.js';
 import { bandText } from './js/dsp/feedback.js';
 import { answer } from './js/dsp/assistant.js';
 import { commentEl, verdictEl, indicatorsEl } from './js/modules/components.js';
+import venuePlanner from './js/modules/venue.js';
 
 const $ = (s) => document.querySelector(s);
-const TABS = [['listen', 'Listen', 'ear'], ['analyzer', 'Analyzer', 'wave'], ['ask', 'Ask', 'chat'], ['sessions', 'Sessions', 'history'], ['settings', 'Settings', 'settings']];
+const TABS = [['listen', 'Listen', 'ear'], ['analyzer', 'Analyzer', 'wave'], ['ask', 'Ask', 'chat'], ['sessions', 'Sessions', 'history'], ['plan', 'Plan', 'venue'], ['settings', 'Settings', 'settings']];
 let current = null, wakeLock = null;
 
 // ------------------------------------------------------------------------------------- shell
@@ -54,6 +55,7 @@ function paintStatus() {
 
 // ------------------------------------------------------------------------------------- pages
 const PAGES = {
+  plan(root) { return venuePlanner.mount(root); },
   listen(root) {
     const prof = h('select', { onchange: (e) => setSetting('profile', e.target.value) }, ...PROFILES.map((p) => h('option', { value: p.id }, p.name)));
     prof.value = settings.profile;

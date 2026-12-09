@@ -100,12 +100,13 @@ export function reverbTime(volume, surfaces) {
   });
 }
 
-/** Surfaces of a rectangular room (floor, ceiling, walls) with chosen materials; audience covers part of the floor. */
-export function roomSurfaces({ L, W, H, floor = 'wood', ceiling = 'plaster', walls = 'plaster', audienceArea = 0, glassArea = 0, treatmentArea = 0 }) {
-  const wallArea = 2 * (L + W) * H;
+/** Surfaces of a room (floor, ceiling, walls; rectangular unless area/perimeter are given) with chosen materials; audience covers part of the floor. */
+export function roomSurfaces({ L, W, H, area = null, perimeter = null, floor = 'wood', ceiling = 'plaster', walls = 'plaster', audienceArea = 0, glassArea = 0, treatmentArea = 0 }) {
+  // area / perimeter: for rooms that are not rectangular (drawn outline); otherwise L × W
+  const fa = area > 0 ? area : L * W, wallArea = (perimeter > 0 ? perimeter : 2 * (L + W)) * H;
   const out = [
-    { name: 'Floor', area: Math.max(0, L * W - audienceArea), material: floor },
-    { name: 'Ceiling', area: L * W, material: ceiling },
+    { name: 'Floor', area: Math.max(0, fa - audienceArea), material: floor },
+    { name: 'Ceiling', area: fa, material: ceiling },
     { name: 'Walls', area: Math.max(0, wallArea - glassArea - treatmentArea), material: walls },
   ];
   if (audienceArea > 0) out.push({ name: 'Audience', area: audienceArea, material: 'audience' });

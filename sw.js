@@ -1,7 +1,7 @@
 // AudioSense phone version — offline support. Keeps every app file on the phone so it opens without internet.
 // tools/make-phone.ps1 fills in VERSION and the file list when it builds the package.
-const VERSION = 'audiosense-0.7.0-202612050126';
-const FILES = ['./', 'index.html', 'localdb.js', 'manifest.webmanifest', 'phone.css', 'phone.js', 'css/app.css', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'js/core/calibration.js', 'js/core/capture-worklet.js', 'js/core/engine.js', 'js/core/store.js', 'js/core/theme-boot.js', 'js/core/ui.js', 'js/dsp/acoustics.js', 'js/dsp/analyzer.js', 'js/dsp/assistant.js', 'js/dsp/commentator.js', 'js/dsp/compare.js', 'js/dsp/features.js', 'js/dsp/feedback.js', 'js/dsp/fft.js', 'js/dsp/loudness.js', 'js/dsp/mixers.js', 'js/dsp/profiles.js', 'js/dsp/spl.js', 'js/modules/components.js'];
+const VERSION = 'audiosense-0.8.0-202612090259';
+const FILES = ['./', 'index.html', 'localdb.js', 'manifest.webmanifest', 'phone.css', 'phone.js', 'css/app.css', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'js/core/calibration.js', 'js/core/capture-worklet.js', 'js/core/engine.js', 'js/core/store.js', 'js/core/theme-boot.js', 'js/core/ui.js', 'js/dsp/acoustics.js', 'js/dsp/analyzer.js', 'js/dsp/assistant.js', 'js/dsp/commentator.js', 'js/dsp/compare.js', 'js/dsp/features.js', 'js/dsp/feedback.js', 'js/dsp/fft.js', 'js/dsp/loudness.js', 'js/dsp/mixers.js', 'js/dsp/profiles.js', 'js/dsp/room.js', 'js/dsp/spl.js', 'js/dsp/stageplot.js', 'js/dsp/venue.js', 'js/modules/components.js', 'js/modules/equipment.js', 'js/modules/printplan.js', 'js/modules/venue.js'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION)
